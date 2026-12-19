@@ -7,18 +7,44 @@
   <title>আমাদের ছোট্ট পৃথিবী</title>
   <style>
     :root{--bg:#101010;--panel:#181715;--gold:#d9b65b;--gold2:#f0d994;--muted:#b8b1a0;--line:rgba(217,182,91,.28)}
-    *{box-sizing:border-box} body{margin:0;background:radial-gradient(ellipse at 50% -15%,#3a2d16 0,transparent 42%),var(--bg);color:#f7f1e4;font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif;min-height:100vh}
-    .wrap{width:min(920px,92%);margin:auto;padding:28px 0 60px}.top{text-align:center;padding:35px 12px 28px;position:relative}
-    .eyebrow{color:var(--gold);letter-spacing:3px;font-size:12px}.heart{color:var(--gold);font-size:19px;margin:0 7px}
+    *{box-sizing:border-box}
+    body{margin:0;background:radial-gradient(ellipse at 50% -15%,#3a2d16 0,transparent 42%),var(--bg);color:#f7f1e4;font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif;min-height:100vh}
+    .wrap{width:min(920px,92%);margin:auto;padding:28px 0 60px}
+    .top{text-align:center;padding:35px 12px 28px}
+    .eyebrow{color:var(--gold);letter-spacing:2px;font-size:12px}
+    .heart{color:var(--gold);font-size:19px;margin:0 7px}
     h1{font-size:clamp(30px,7vw,54px);line-height:1.25;margin:15px 0 10px;color:var(--gold2);font-weight:750;text-shadow:0 0 25px #d9b65b30}
-    .sub{color:var(--muted);font-size:15px}.names{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin:22px auto}
+    .sub{color:var(--muted);font-size:15px}
+    .names{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin:22px auto}
     .name{border:1px solid var(--line);border-radius:30px;padding:7px 13px;color:#e7d6a7;font-size:12px;letter-spacing:.3px}
-    .card{background:linear-gradient(145deg,#1c1a16,#141311);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,5vw,34px);box-shadow:0 18px 60px #0008;max-width:650px;margin:20px auto}
-    h2{color:var(--gold2);font-size:22px;margin:0 0 8px}.hint{color:var(--muted);font-size:14px;line-height:1.7;margin:0 0 22px}
-    label{display:block;color:#e8dcb9;font-size:14px;margin:15px 0 7px}input,select{width:100%;background:#0e0e0d;border:1px solid #554626;border-radius:12px;padding:13px 14px;color:#fff;font:inherit;outline:none}input:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 3px #d9b65b1c}
-    .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.btn{display:block;width:100%;margin-top:22px;border:0;border-radius:13px;padding:14px;background:linear-gradient(100deg,#b58a32,#f0d994,#b58a32);color:#1b160b;font-weight:750;font-size:16px;cursor:pointer}.btn:active{transform:scale(.99)}
-    .note{text-align:center;color:#8f8879;font-size:12px;line-height:1.7;margin:22px auto 0;max-width:600px}.ornament{text-align:center;color:var(--gold);opacity:.8;margin:25px}
-    @media(max-width:560px){.grid{grid-template-columns:1fr}.wrap{padding-top:12px}.top{padding-top:25px}}
+    .card{background:linear-gradient(145deg,#1c1a16,#141311);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,5vw,34px);box-shadow:0 18px 60px #0008;max-width:700px;margin:20px auto}
+    h2{color:var(--gold2);font-size:22px;margin:0 0 8px}
+    .hint{color:var(--muted);font-size:14px;line-height:1.7;margin:0 0 22px}
+    label{display:block;color:#e8dcb9;font-size:14px;margin:15px 0 7px}
+    input{width:100%;background:#0e0e0d;border:1px solid #554626;border-radius:12px;padding:13px 14px;color:#fff;font:inherit;outline:none}
+    input:focus{border-color:var(--gold);box-shadow:0 0 0 3px #d9b65b1c}
+    .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .btn{display:block;width:100%;margin-top:22px;border:0;border-radius:13px;padding:14px;background:linear-gradient(100deg,#b58a32,#f0d994,#b58a32);color:#1b160b;font-weight:750;font-size:16px;cursor:pointer}
+    .btn:disabled{opacity:.45;cursor:not-allowed}
+    .btn.secondary{background:#29251b;color:var(--gold2);border:1px solid var(--line)}
+    .note{text-align:center;color:#8f8879;font-size:12px;line-height:1.7;margin:22px auto 0;max-width:600px}
+    .ornament{text-align:center;color:var(--gold);opacity:.8;margin:25px}
+    .progress-head{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:13px;margin-bottom:12px}
+    .progress{height:6px;background:#302a1c;border-radius:20px;overflow:hidden;margin-bottom:24px}
+    .progress span{display:block;height:100%;background:linear-gradient(90deg,#b58a32,#f0d994);transition:width .2s}
+    .question{padding:17px 0;border-top:1px solid var(--line)}
+    .question:first-of-type{border-top:0}
+    .q-title{font-size:16px;line-height:1.65;margin:0 0 12px;color:#f5e9c9}
+    .q-number{color:var(--gold);font-size:12px;letter-spacing:1px;margin-bottom:5px}
+    .options{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .option{position:relative;display:flex;align-items:center;gap:10px;margin:0;padding:12px;border:1px solid #554626;border-radius:12px;background:#11100e;color:#e8dcb9;cursor:pointer;min-height:48px}
+    .option:has(input:checked){border-color:var(--gold);background:#332915;color:#fff2c7;box-shadow:0 0 0 2px #d9b65b18}
+    .option input{accent-color:#d9b65b;width:17px;height:17px;margin:0;flex:0 0 auto}
+    .actions{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .result{text-align:center;padding:15px 0}
+    .score{font-size:42px;color:var(--gold2);font-weight:800;margin:10px}
+    [hidden]{display:none!important}
+    @media(max-width:560px){.grid,.options{grid-template-columns:1fr}.wrap{padding-top:12px}.top{padding-top:25px}.actions{grid-template-columns:1fr 1fr}}
   </style>
 </head>
 <body>
@@ -34,44 +60,129 @@
       </div>
       <div class="ornament">♡ ───────── ♥ ───────── ♡</div>
     </header>
-    <section class="card">
+
+    <section class="card" id="intro">
       <h2>আমাদের মিল খুঁজে দেখি</h2>
-      <p class="hint">দুজনের নাম লিখে শুরু করো। এই কুইজে সবার জন্য নির্ধারিত ২৫টি প্রশ্ন থাকবে। এরপর দুজন আলাদাভাবে উত্তর দেবে।</p>
+      <p class="hint">দুজনের নাম লিখে শুরু করো। মোট ২৫টি প্রশ্ন থাকবে, পাঁচটি পাতায় সাজানো। প্রতিটি প্রশ্নে দুটি অপশন থেকে একটি বেছে নিতে হবে—কিছু লিখতে হবে না।</p>
       <div class="grid">
         <div><label for="yourName">তোমার নাম</label><input id="yourName" placeholder="তোমার নাম লিখো" maxlength="40"></div>
         <div><label for="partnerName">প্রিয় মানুষের নাম</label><input id="partnerName" placeholder="তার নাম লিখো" maxlength="40" value="Sneha"></div>
       </div>
       <div class="name" style="display:inline-block;margin-top:16px">নির্ধারিত প্রশ্ন: ২৫টি</div>
-      <button class="btn" id="start">শুরু করা যাক ♥</button>
+      <button class="btn" id="start" type="button">শুরু করা যাক ♥</button>
       <p id="message" class="hint" aria-live="polite" style="margin:14px 0 0"></p>
     </section>
-    <p class="note">ভালোবাসার হিসাব নিখুঁত সংখ্যায় হয় না—এই ফলাফল শুধু তোমাদের উত্তরগুলোর মিল দেখাবে।</p>
-    <section class="card" id="nextPage" hidden>
-      <h2>প্রশ্নের পাতায় স্বাগতম ♥</h2>
-      <p class="hint" id="welcome"></p>
-      <div class="name" style="display:inline-block">নির্ধারিত প্রশ্ন: ২৫টি</div>
-      <p class="hint" style="margin-top:18px">এই ২৫টি প্রশ্ন তোমার পছন্দমতো সাজানো হবে। প্রশ্নগুলো এখনো যোগ করা হয়নি, তাই উত্তর দেওয়ার পাতা এখনো প্রস্তুত নয়।</p>
-      <p class="hint">তুমি আমাকে প্রশ্নগুলো দিলে আমি সেগুলো এখানে যোগ করে দেব।</p>
-      <button class="btn" id="back" type="button">আগের পাতায় ফিরে যাও</button>
+
+    <section class="card" id="quiz" hidden>
+      <div class="progress-head"><span id="pageLabel">প্রথম পাতা</span><span id="countLabel">প্রশ্ন ১–৬ / ২৫</span></div>
+      <div class="progress"><span id="progressBar" style="width:24%"></span></div>
+      <h2 id="pageTitle">প্রথম ছয়টি প্রশ্ন</h2>
+      <p class="hint">প্রতিটি প্রশ্নে একটি করে উত্তর বেছে নাও।</p>
+      <div id="questionList"></div>
+      <div class="actions">
+        <button class="btn secondary" id="previous" type="button">আগের পাতা</button>
+        <button class="btn" id="next" type="button" disabled>পরের পাতা</button>
+      </div>
+      <p class="note" id="pageHint">এই পাতার সব প্রশ্নের উত্তর বেছে নাও।</p>
     </section>
+
+    <section class="card" id="result" hidden>
+      <div class="result">
+        <h2>তোমার উত্তর সম্পন্ন ♥</h2>
+        <p class="hint" id="resultMessage"></p>
+        <div class="score" id="score">০%</div>
+        <p class="hint" id="scoreDetail"></p>
+      </div>
+      <button class="btn" id="restart" type="button">আবার শুরু করো</button>
+    </section>
+    <p class="note">ভালোবাসার হিসাব নিখুঁত সংখ্যায় হয় না—এই ফলাফল শুধু নির্ধারিত উত্তরগুলোর সঙ্গে তোমার উত্তরের মিল দেখায়।</p>
   </main>
+
   <script>
-    const firstPage=document.querySelector('.card');
-    const nextPage=document.getElementById('nextPage');
-    document.getElementById('start').addEventListener('click',()=>{
-      const a=document.getElementById('yourName').value.trim();
-      const b=document.getElementById('partnerName').value.trim();
-      const m=document.getElementById('message');
-      if(!a||!b){m.textContent='শুরু করার আগে দুজনের নাম লিখে দাও।';return;}
-      document.getElementById('welcome').textContent=a+' ও '+b+'-এর জন্য ২৫টি প্রশ্নের আয়োজন।';
-      firstPage.hidden=true;
-      nextPage.hidden=false;
-      window.scrollTo({top:0,behavior:'smooth'});
+    const questions = [
+      {q:"তুমি কি মনে করো, শিহাব কি তোমাকে আসলেই ভালোবাসে?",a:["হ্যাঁ","না"],c:0},
+      {q:"সে কি তোমাকে বিয়ে করতে চায়?",a:["হ্যাঁ","না"],c:0},
+      {q:"তোমাদের মধ্যে প্রথম বিয়ের প্রস্তাব কে দিয়েছিল?",a:["শিহাব","তুমি"],c:0},
+      {q:"তোমাদের দুজনের মোট কয়বার দেখা হয়েছে?",a:["৫ বার","অন্য সংখ্যা"],c:0},
+      {q:"প্রথম দেখা করার সময় তুমি কি শিহাবের হাত ধরেছিলে?",a:["হ্যাঁ","না"],c:0},
+      {q:"শিহাব কি তোমার জন্য গান গেয়েছিল?",a:["হ্যাঁ","না"],c:0},
+      {q:"শিহাব তোমাকে কী মনে করে?",a:["ভিলেন","হিরো"],c:0},
+      {q:"শিহাব কি তোমার সঙ্গে আজীবন থাকতে চায়?",a:["হ্যাঁ","না"],c:0},
+      {q:"তুমি কি কখনো শিহাবকে হাগ করেছো?",a:["হ্যাঁ","না"],c:0},
+      {q:"শিহাব তোমাকে কীভাবে দেখে?",a:["বউ হিসেবে","গার্লফ্রেন্ড হিসেবে"],c:0},
+      {q:"শিহাব কি তোমাকে নিজের থেকেও বেশি ভালোবাসে?",a:["নিজের থেকেও বেশি ভালোবাসে","নিজের থেকেও বেশি ভালোবাসে না"],c:0},
+      {q:"শিহাব কি তোমাকে পাওয়ার জন্য পাগলামি করে?",a:["হ্যাঁ, পাগলামি করে","না, পাগলামি করে না"],c:0},
+      {q:"তুমি শিহাবকে আদর করে কী নামে ডাকো?",a:["ময়না","শিহাব"],c:0},
+      {q:"শিহাব তোমাকে আদর করে কী নামে ডাকে?",a:["চাঁদু","স্নেহা"],c:0},
+      {q:"শিহাব কি তোমার সঙ্গে সুন্দর করে কথা না বলে ঘুমাতে পারে?",a:["না, পারে না","হ্যাঁ, পারে"],c:0},
+      {q:"শিহাব কি তোমার ওপর অধিকার দেখায়?",a:["হ্যাঁ","না"],c:0},
+      {q:"শিহাবের জেদ আর রাগ কেমন?",a:["অনেক বেশি","কম"],c:0},
+      {q:"তোমার কাছে কি শিহাবকে ভালো লাগে?",a:["হ্যাঁ, ভালো লাগে","না, ভালো লাগে না"],c:0},
+      {q:"শিহাবের কোন জিনিসটা তোমার কাছে সবচেয়ে বেশি আকর্ষণীয় মনে হয়?",a:["তোমার জন্য ওর পাগলামি","কিছুই ভালো লাগে না"],c:0},
+      {q:"তুমি কি শিহাবের কাছে যেতে চাও?",a:["হ্যাঁ, যেতে চাই","না"],c:0},
+      {q:"শিহাবের কি তোমার বুকে মাথা রেখে থাকার ইচ্ছা হয়?",a:["হ্যাঁ, ইচ্ছা হয়","না, ইচ্ছা হয় না"],c:0},
+      {q:"শিহাব কি তোমাকে পাওয়ার জন্য কখনো তোমার পা ধরেছিল?",a:["হ্যাঁ, পা ধরেছিল","না, ধরেনি"],c:0},
+      {q:"তোমার কি মনে হয়, শিহাব কি কখনো তোমাকে ছেড়ে চলে যাবে?",a:["না, যাবে না","হ্যাঁ, চলে যাবে"],c:0},
+      {q:"তুমি কি শিহাবকে বিশ্বাস করো?",a:["হ্যাঁ, বিশ্বাস করি","না, বিশ্বাস করি না"],c:0},
+      {q:"তুমি কি শিহাবের আদরের বউ হতে চাও?",a:["হ্যাঁ","না"],c:0}
+    ];
+    const ranges=[[0,6],[6,12],[12,18],[18,24],[24,25]];
+    const pageNames=["প্রথম পাতা","দ্বিতীয় পাতা","তৃতীয় পাতা","চতুর্থ পাতা","শেষ পাতা"];
+    const pageTitles=["প্রথম ছয়টি প্রশ্ন","পরের ছয়টি প্রশ্ন","পরের ছয়টি প্রশ্ন","পরের ছয়টি প্রশ্ন","শেষ প্রশ্ন"];
+    const intro=document.getElementById("intro"), quiz=document.getElementById("quiz"), result=document.getElementById("result");
+    let page=0, answers=Array(25).fill(null);
+    const bn=n=>String(n).replace(/[0-9]/g,d=>"০১২৩৪৫৬৭৮৯"[Number(d)]);
+    function renderPage(){
+      const [start,end]=ranges[page];
+      document.getElementById("pageLabel").textContent=pageNames[page];
+      document.getElementById("countLabel").textContent="প্রশ্ন "+bn(start+1)+"–"+bn(end)+" / ২৫";
+      document.getElementById("pageTitle").textContent=pageTitles[page];
+      document.getElementById("progressBar").style.width=((end/25)*100)+"%";
+      const list=document.getElementById("questionList"); list.innerHTML="";
+      for(let i=start;i<end;i++){
+        const item=questions[i], block=document.createElement("section"); block.className="question";
+        const number=document.createElement("div"); number.className="q-number"; number.textContent="প্রশ্ন "+bn(i+1);
+        const title=document.createElement("p"); title.className="q-title"; title.textContent=item.q;
+        const options=document.createElement("div"); options.className="options";
+        item.a.forEach((answer,index)=>{
+          const label=document.createElement("label"); label.className="option";
+          const input=document.createElement("input"); input.type="radio"; input.name="q"+i; input.value=index; input.checked=answers[i]===index;
+          input.addEventListener("change",()=>{answers[i]=index;updateNext();});
+          const span=document.createElement("span"); span.textContent=answer;
+          label.append(input,span); options.append(label);
+        });
+        block.append(number,title,options); list.append(block);
+      }
+      document.getElementById("previous").style.visibility=page===0?"hidden":"visible";
+      document.getElementById("next").textContent=page===4?"উত্তর জমা দাও":"পরের পাতা";
+      updateNext();
+      window.scrollTo({top:0,behavior:"smooth"});
+    }
+    function updateNext(){
+      const [start,end]=ranges[page];
+      document.getElementById("next").disabled=!answers.slice(start,end).every(v=>v!==null);
+    }
+    document.getElementById("start").addEventListener("click",()=>{
+      const a=document.getElementById("yourName").value.trim(), b=document.getElementById("partnerName").value.trim();
+      const m=document.getElementById("message");
+      if(!a||!b){m.textContent="শুরু করার আগে দুজনের নাম লিখে দাও।";return;}
+      intro.hidden=true; quiz.hidden=false; page=0; renderPage();
     });
-    document.getElementById('back').addEventListener('click',()=>{
-      nextPage.hidden=true;
-      firstPage.hidden=false;
-      window.scrollTo({top:0,behavior:'smooth'});
+    document.getElementById("previous").addEventListener("click",()=>{if(page>0){page--;renderPage();}});
+    document.getElementById("next").addEventListener("click",()=>{
+      if(page<4){page++;renderPage();return;}
+      const correct=answers.reduce((sum,value,index)=>sum+(value===questions[index].c?1:0),0);
+      const percent=Math.round(correct/25*100);
+      quiz.hidden=true; result.hidden=false;
+      document.getElementById("score").textContent=bn(percent)+"%";
+      document.getElementById("resultMessage").textContent="তোমার ২৫টি উত্তর জমা হয়েছে।";
+      document.getElementById("scoreDetail").textContent="সঠিক উত্তর "+bn(correct)+"টি · ভুল উত্তর "+bn(25-correct)+"টি";
+      window.scrollTo({top:0,behavior:"smooth"});
+    });
+    document.getElementById("restart").addEventListener("click",()=>{
+      answers=Array(25).fill(null);page=0;result.hidden=true;intro.hidden=false;
+      document.getElementById("yourName").value="";
+      window.scrollTo({top:0,behavior:"smooth"});
     });
   </script>
 </body>

@@ -46,14 +46,32 @@
       <p id="message" class="hint" aria-live="polite" style="margin:14px 0 0"></p>
     </section>
     <p class="note">ভালোবাসার হিসাব নিখুঁত সংখ্যায় হয় না—এই ফলাফল শুধু তোমাদের উত্তরগুলোর মিল দেখাবে।</p>
+    <section class="card" id="nextPage" hidden>
+      <h2>প্রশ্নের পাতায় স্বাগতম ♥</h2>
+      <p class="hint" id="welcome"></p>
+      <div class="name" style="display:inline-block">নির্ধারিত প্রশ্ন: ২৫টি</div>
+      <p class="hint" style="margin-top:18px">এই ২৫টি প্রশ্ন তোমার পছন্দমতো সাজানো হবে। প্রশ্নগুলো এখনো যোগ করা হয়নি, তাই উত্তর দেওয়ার পাতা এখনো প্রস্তুত নয়।</p>
+      <p class="hint">তুমি আমাকে প্রশ্নগুলো দিলে আমি সেগুলো এখানে যোগ করে দেব।</p>
+      <button class="btn" id="back" type="button">আগের পাতায় ফিরে যাও</button>
+    </section>
   </main>
   <script>
+    const firstPage=document.querySelector('.card');
+    const nextPage=document.getElementById('nextPage');
     document.getElementById('start').addEventListener('click',()=>{
       const a=document.getElementById('yourName').value.trim();
       const b=document.getElementById('partnerName').value.trim();
       const m=document.getElementById('message');
       if(!a||!b){m.textContent='শুরু করার আগে দুজনের নাম লিখে দাও।';return;}
-      m.textContent='দারুণ! এই নকশার প্রথম ধাপ তৈরি হয়েছে। আমন্ত্রণ লিংক ও আলাদা উত্তর সংরক্ষণের ব্যবস্থা পরের ধাপে যুক্ত করা হবে।';
+      document.getElementById('welcome').textContent=a+' ও '+b+'-এর জন্য ২৫টি প্রশ্নের আয়োজন।';
+      firstPage.hidden=true;
+      nextPage.hidden=false;
+      window.scrollTo({top:0,behavior:'smooth'});
+    });
+    document.getElementById('back').addEventListener('click',()=>{
+      nextPage.hidden=true;
+      firstPage.hidden=false;
+      window.scrollTo({top:0,behavior:'smooth'});
     });
   </script>
 </body>

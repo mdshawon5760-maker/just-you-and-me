@@ -36,13 +36,12 @@
     </header>
     <section class="card">
       <h2>আমাদের মিল খুঁজে দেখি</h2>
-      <p class="hint">দুজনের নাম লিখে প্রশ্নের সংখ্যা বেছে নাও। এরপর একজন আমন্ত্রণ লিংক তৈরি করবে, আর দুজন আলাদাভাবে উত্তর দেবে।</p>
+      <p class="hint">দুজনের নাম লিখে শুরু করো। এই কুইজে সবার জন্য নির্ধারিত ২৫টি প্রশ্ন থাকবে। এরপর দুজন আলাদাভাবে উত্তর দেবে।</p>
       <div class="grid">
         <div><label for="yourName">তোমার নাম</label><input id="yourName" placeholder="তোমার নাম লিখো" maxlength="40"></div>
         <div><label for="partnerName">প্রিয় মানুষের নাম</label><input id="partnerName" placeholder="তার নাম লিখো" maxlength="40" value="Sneha"></div>
       </div>
-      <label for="count">কতটি প্রশ্ন খেলতে চাও?</label>
-      <select id="count"><option>১০</option><option>২০</option><option>৩০</option><option>৫০</option><option>১০০</option></select>
+      <div class="name" style="display:inline-block;margin-top:16px">নির্ধারিত প্রশ্ন: ২৫টি</div>
       <button class="btn" id="start">শুরু করা যাক ♥</button>
       <p id="message" class="hint" aria-live="polite" style="margin:14px 0 0"></p>
     </section>

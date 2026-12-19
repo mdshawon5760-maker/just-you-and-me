@@ -88,10 +88,9 @@
 
     <section class="card" id="result" hidden>
       <div class="result">
-        <h2>তোমার উত্তর সম্পন্ন ♥</h2>
+        <div class="ornament">♡ ───── ♥ ───── ♡</div>
+        <h2 id="resultTitle">তোমার উত্তর সম্পন্ন ♥</h2>
         <p class="hint" id="resultMessage"></p>
-        <div class="score" id="score">০%</div>
-        <p class="hint" id="scoreDetail"></p>
       </div>
       <button class="btn" id="restart" type="button">আবার শুরু করো</button>
     </section>
@@ -172,11 +171,16 @@
     document.getElementById("next").addEventListener("click",()=>{
       if(page<4){page++;renderPage();return;}
       const correct=answers.reduce((sum,value,index)=>sum+(value===questions[index].c?1:0),0);
-      const percent=Math.round(correct/25*100);
       quiz.hidden=true; result.hidden=false;
-      document.getElementById("score").textContent=bn(percent)+"%";
-      document.getElementById("resultMessage").textContent="তোমার ২৫টি উত্তর জমা হয়েছে।";
-      document.getElementById("scoreDetail").textContent="সঠিক উত্তর "+bn(correct)+"টি · ভুল উত্তর "+bn(25-correct)+"টি";
+      const title=document.getElementById("resultTitle");
+      const message=document.getElementById("resultMessage");
+      if(correct>=12){
+        title.textContent="ইয়েস! তুমি জিতেছো! ♥";
+        message.textContent="তুমি শিহাবেরই বউ হবে। তুমি শিহাবকে অনেক ভালোবাসো। ❤️";
+      }else{
+        title.textContent="আরেকটু চেষ্টা করো ♥";
+        message.textContent="জিততে হলে অন্তত ১২টি সঠিক উত্তর দিতে হবে। চাইলে আবার চেষ্টা করতে পারো।";
+      }
       window.scrollTo({top:0,behavior:"smooth"});
     });
     document.getElementById("restart").addEventListener("click",()=>{
